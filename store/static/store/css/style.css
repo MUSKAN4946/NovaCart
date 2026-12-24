@@ -617,3 +617,111 @@ footer p {
         font-size: 25px;
     }
 }
+
+
+
+
+/* PREMIUM NOVACART IMAGE DESIGN */
+
+.hero-card {
+    min-height: 380px;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.hero-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(20, 15, 35, .85),
+        rgba(20, 15, 35, .05)
+    );
+    z-index: -1;
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px;
+    text-align: left;
+    color: white;
+}
+
+.hero-overlay h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    margin-top: 15px;
+}
+
+.hero-overlay p {
+    color: #eee;
+    margin-top: 9px;
+    font-size: 13px;
+}
+
+.product-image {
+    height: 230px;
+    background: #f4f3f8;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.07);
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.add-cart {
+    transition: background .25s, transform .25s;
+}
+
+.add-cart:hover {
+    transform: translateY(-2px);
+}
+
+.category-card,
+.product-card {
+    box-shadow: 0 4px 20px rgba(30, 20, 60, .035);
+}
+
+@media (max-width: 600px) {
+    .hero-card {
+        min-height: 290px;
+    }
+
+    .hero-overlay {
+        padding: 22px;
+    }
+
+    .hero-overlay h2 {
+        font-size: 22px;
+    }
+
+    .product-image {
+        height: 160px;
+    }
+}
