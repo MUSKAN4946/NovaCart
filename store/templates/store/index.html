@@ -1,0 +1,221 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NovaCart | Shop Smarter. Live Better.</title>
+
+    <meta name="description"
+          content="Discover quality products at great prices with NovaCart.">
+
+    <link rel="stylesheet"
+          href="{% static 'store/css/style.css' %}">
+</head>
+
+<body>
+
+<div class="announcement">
+    ✨ Welcome to NovaCart — Discover something amazing today!
+</div>
+
+<header class="navbar">
+    <a href="/" class="logo">
+        Nova<span>Cart.</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Shop</a>
+        <a href="#footer">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button class="icon-btn" aria-label="Search"
+                onclick="document.getElementById('search').focus()">
+            ⌕
+        </button>
+        <a href="#" class="cart-btn">
+            🛒 <span>Cart</span>
+        </a>
+        <a href="#" class="login-btn">Sign In</a>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">THE NEW WAY TO SHOP</span>
+
+        <h1>
+            Discover Your
+            <span>Everyday Essentials.</span>
+        </h1>
+
+        <p>
+            Find products you love, explore exciting collections,
+            and enjoy a smarter shopping experience with NovaCart.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#products" class="primary-btn">
+                Explore Products →
+            </a>
+            <a href="#categories" class="secondary-btn">
+                Browse Categories
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <strong>Quality</strong>
+                <small>Products</small>
+            </div>
+            <div>
+                <strong>Easy</strong>
+                <small>Shopping</small>
+            </div>
+            <div>
+                <strong>Secure</strong>
+                <small>Experience</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-card">
+            <span class="hero-tag">CURATED FOR YOU</span>
+            <div class="hero-emoji">🛍️</div>
+            <h2>Shopping, Reimagined.</h2>
+            <p>Everything you need. All in one place.</p>
+            <span class="hero-decoration">✦</span>
+        </div>
+    </div>
+</section>
+
+<section class="categories section" id="categories">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">EXPLORE COLLECTIONS</span>
+            <h2>Shop by Category</h2>
+        </div>
+        <p>Find exactly what you're looking for.</p>
+    </div>
+
+    <div class="category-grid">
+        <a href="#products" class="category-card">
+            <span>🎧</span>
+            <h3>Electronics</h3>
+            <small>Explore gadgets</small>
+        </a>
+
+        <a href="#products" class="category-card">
+            <span>👗</span>
+            <h3>Fashion</h3>
+            <small>Find your style</small>
+        </a>
+
+        <a href="#products" class="category-card">
+            <span>⌚</span>
+            <h3>Accessories</h3>
+            <small>Everyday essentials</small>
+        </a>
+
+        <a href="#products" class="category-card">
+            <span>🏠</span>
+            <h3>Home & Living</h3>
+            <small>Make it beautiful</small>
+        </a>
+    </div>
+</section>
+
+<section class="products section" id="products">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">HANDPICKED FOR YOU</span>
+            <h2>Featured Products</h2>
+        </div>
+        <span class="product-count">Our collection</span>
+    </div>
+
+    <div class="search-wrapper">
+        <input
+            type="search"
+            id="search"
+            placeholder="Search your favourite products..."
+            aria-label="Search products"
+        >
+    </div>
+
+    <div class="product-grid" id="productGrid">
+
+        {% for product in products %}
+        <article class="product-card"
+                 data-name="{{ product.name|lower }}"
+                 data-category="{{ product.category|lower }}">
+
+            <div class="product-image">
+                <span class="product-badge">
+                    {{ product.badge }}
+                </span>
+                <span class="product-symbol">
+                    {{ product.symbol }}
+                </span>
+                <button class="wishlist" aria-label="Add to wishlist">
+                    ♡
+                </button>
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">
+                    {{ product.category }}
+                </span>
+
+                <h3>{{ product.name }}</h3>
+
+                <div class="price-row">
+                    <strong>₹{{ product.price }}</strong>
+                    <del>₹{{ product.old_price }}</del>
+                </div>
+
+                <button class="add-cart"
+                        onclick="addToCart('{{ product.id }}')">
+                    Add to Cart +
+                </button>
+            </div>
+        </article>
+        {% empty %}
+        <p>No products available right now.</p>
+        {% endfor %}
+
+    </div>
+
+    <p class="no-results" id="noResults">
+        No matching products found.
+    </p>
+</section>
+
+<section class="newsletter">
+    <span class="eyebrow">STAY IN THE LOOP</span>
+    <h2>Good finds. Great updates.</h2>
+    <p>Stay connected with the latest collections and offers.</p>
+    <a href="#products" class="primary-btn">Start Shopping →</a>
+</section>
+
+</main>
+
+<footer id="footer">
+    <a href="/" class="logo">Nova<span>Cart.</span></a>
+    <p>Making everyday shopping simpler and smarter.</p>
+    <div class="footer-bottom">
+        © 2026 NovaCart. Built with passion by Muskan Verma.
+    </div>
+</footer>
+
+<script src="{% static 'store/js/main.js' %}"></script>
+
+</body>
+</html>
