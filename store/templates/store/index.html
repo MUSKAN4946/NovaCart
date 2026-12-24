@@ -22,8 +22,8 @@
 
 <header class="navbar">
     <a href="/" class="logo">
-        Nova<span>Cart.</span>
-    </a>
+    Nova<span>Cart</span>
+</a>
 
     <nav class="nav-links">
         <a href="#home">Home</a>
@@ -33,6 +33,13 @@
     </nav>
 
     <div class="nav-actions">
+        <button class="theme-toggle icon-btn"
+        id="themeToggle"
+        type="button"
+        aria-label="Switch theme"
+        title="Switch light and dark mode">
+    ☾
+        </button>
         <button class="icon-btn" aria-label="Search"
                 onclick="document.getElementById('search').focus()">
             ⌕
@@ -40,7 +47,21 @@
         <a href="#" class="cart-btn">
             🛒 <span>Cart</span>
         </a>
-        <a href="#" class="login-btn">Sign In</a>
+        
+{% if user.is_authenticated %}
+    <span class="welcome-user">
+        Hi, {{ user.username }}
+    </span>
+
+    <form method="POST" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="login-btn">Logout</button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}" class="login-btn">Sign In</a>
+    <a href="{% url 'register' %}" class="login-btn signup-btn">Sign Up</a>
+{% endif %}
+
     </div>
 </header>
 
@@ -57,7 +78,7 @@
 
         <p>
             Find products you love, explore exciting collections,
-            and enjoy a smarter shopping experience with NovaCart.
+            and enjoy a smarter shopping experience with NovaCart
         </p>
 
         <div class="hero-buttons">
@@ -171,21 +192,28 @@
 
 
 <div class="product-image">
-    <span class="product-badge">
-        {{ product.badge }}
-    </span>
 
-    <img
-        src="{{ product.image }}"
-        alt="{{ product.name }}"
-        loading="lazy"
-    >
+    {% if product.is_featured %}
+        <span class="product-badge">FEATURED</span>
+    {% endif %}
 
-    <button class="wishlist" aria-label="Add to wishlist">
+    {% if product.image_url %}
+        <img
+            src="{{ product.image_url }}"
+            alt="{{ product.name }}"
+            loading="lazy"
+        >
+    {% else %}
+        <div class="image-placeholder">
+            Product image coming soon
+        </div>
+    {% endif %}
+
+    <button class="wishlist" type="button"
+            aria-label="Add to wishlist">
         ♡
     </button>
 </div>
-
             <div class="product-info">
                 <span class="product-category">
                     {{ product.category }}
@@ -195,7 +223,10 @@
 
                 <div class="price-row">
                     <strong>₹{{ product.price }}</strong>
-                    <del>₹{{ product.old_price }}</del>
+
+                    {% if product.old_price %}
+                        <del>₹{{ product.old_price }}</del>
+                    {% endif %}
                 </div>
 
                 <button class="add-cart"
@@ -225,10 +256,10 @@
 </main>
 
 <footer id="footer">
-    <a href="/" class="logo">Nova<span>Cart.</span></a>
+    <a href="/" class="logo">Nova<span>Cart</span></a>
     <p>Making everyday shopping simpler and smarter.</p>
     <div class="footer-bottom">
-        © 2026 NovaCart. Built with passion by Muskan Verma.
+        © 2026 NovaCart Built with passion by Muskan Verma.
     </div>
 </footer>
 

@@ -1,0 +1,57 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | NovaCart</title>
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body class="auth-page">
+
+<div class="auth-card">
+    <a href="/" class="logo">Nova<span>Cart</span></a>
+
+    <span class="eyebrow">JOIN NOVACART</span>
+    <h1>Create your account</h1>
+    <p class="auth-subtitle">
+        Sign up and make your shopping experience smarter.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="auth-error">
+                Please correct the errors below.
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+
+        <label for="{{ form.password1.id_for_label }}">Password</label>
+        {{ form.password1 }}
+
+        <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+        {{ form.password2 }}
+
+        <button type="submit" class="primary-btn auth-submit">
+            Create Account
+        </button>
+    </form>
+
+    <p class="auth-switch">
+        Already have an account?
+        <a href="{% url 'login' %}">Sign In</a>
+    </p>
+
+    <a href="/" class="back-home">← Back to homepage</a>
+</div>
+
+
+<script src="{% static 'store/js/main.js' %}"></script>
+</body>
+</html>
